@@ -7,15 +7,12 @@ import cl.saludsur.util.Validador;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-
 public abstract class Atencion {
-
-    private final String folio;      // no se puede modificar una vez registrado (C5)
+    private final String folio;
     private LocalDate fechaCita;
     private LocalTime horaCita;
     private Estado estado;
-    private Paciente paciente;       // colaboracion entre objetos (C4)
-
+    private Paciente paciente;
 
     protected Atencion(String folio, String prefijo, LocalDate fechaCita, LocalTime horaCita,
                        Paciente paciente) throws DatoInvalidoException {
@@ -31,35 +28,22 @@ public abstract class Atencion {
         setPaciente(paciente);
     }
 
-
-
-
     public abstract int calcularArancelBase();
-
 
     public abstract String getTipo();
 
-
     public abstract char getDiscriminador();
 
-
     public abstract String getDetalle();
-
-
-
 
     public int calcularArancel() {
         return calcularArancel(paciente.getPrevision());
     }
 
-
     public int calcularArancel(Prevision prevision) {
         int base = calcularArancelBase();
         return base - (base * prevision.getDescuento() / 100);
     }
-
-    // ---------- Estado ----------
-
 
     public void avanzarEstado() throws ReglaNegocioException {
         if (estado.esUltimo()) {
@@ -67,8 +51,6 @@ public abstract class Atencion {
         }
         this.estado = estado.siguiente();
     }
-
-    // ---------- Accesores ----------
 
     public String getFolio() {
         return folio;

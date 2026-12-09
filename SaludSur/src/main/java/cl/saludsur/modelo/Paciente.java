@@ -3,13 +3,11 @@ package cl.saludsur.modelo;
 import cl.saludsur.excepciones.DatoInvalidoException;
 import cl.saludsur.util.Validador;
 
-
 public class Paciente {
-
-    private final int rut;          // el RUT identifica al paciente y no se modifica
+    private final int rut;
     private final char dv;
     private String primerNombre;
-    private String segundoNombre;   // opcional (puede ser null)
+    private String segundoNombre;
     private String apellidoPaterno;
     private String apellidoMaterno;
     private int telefono;
@@ -65,7 +63,6 @@ public class Paciente {
         this.primerNombre = Validador.validarTexto(valor, "Primer nombre", 25);
     }
 
-    /** El segundo nombre es opcional: vacio se guarda como null. */
     public void setSegundoNombre(String valor) throws DatoInvalidoException {
         if (valor == null || valor.trim().isEmpty()) {
             this.segundoNombre = null;
@@ -93,7 +90,6 @@ public class Paciente {
         this.prevision = valor;
     }
 
-    /** RUT con puntos y guion, ej. 12.345.678-5. */
     public String getRutFormateado() {
         String numero = String.valueOf(rut);
         StringBuilder sb = new StringBuilder();

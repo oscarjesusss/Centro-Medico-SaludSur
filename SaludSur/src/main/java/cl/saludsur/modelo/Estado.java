@@ -2,7 +2,6 @@ package cl.saludsur.modelo;
 
 import cl.saludsur.excepciones.DatoInvalidoException;
 
-
 public enum Estado {
     AGENDADA("Agendada"),
     EN_ESPERA("En espera"),
@@ -23,12 +22,10 @@ public enum Estado {
         return this == FINALIZADA;
     }
 
-
     public Estado siguiente() {
         Estado[] todos = values();
         return esUltimo() ? this : todos[ordinal() + 1];
     }
-
 
     public static Estado desdeTexto(String texto) throws DatoInvalidoException {
         try {

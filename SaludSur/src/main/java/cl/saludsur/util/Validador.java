@@ -8,9 +8,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
 
-
 public final class Validador {
-
     public static final DateTimeFormatter FORMATO_FECHA =
             DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
     public static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
@@ -18,11 +16,7 @@ public final class Validador {
     public static final LocalTime HORA_MAXIMA = LocalTime.of(20, 0);
 
     private Validador() {
-        // Clase de utilidad: no se instancia
     }
-
-
-
 
     public static String validarTexto(String valor, String campo) throws DatoInvalidoException {
         if (valor == null || valor.trim().isEmpty()) {
@@ -30,7 +24,6 @@ public final class Validador {
         }
         return valor.trim();
     }
-
 
     public static String validarTexto(String valor, String campo, int largoMaximo) throws DatoInvalidoException {
         String limpio = validarTexto(valor, campo);
@@ -41,8 +34,6 @@ public final class Validador {
         return limpio;
     }
 
-
-
     public static int validarRango(int valor, int minimo, int maximo, String campo) throws DatoInvalidoException {
         if (valor < minimo || valor > maximo) {
             throw new DatoInvalidoException("El campo '" + campo + "' debe estar entre "
@@ -50,7 +41,6 @@ public final class Validador {
         }
         return valor;
     }
-
 
     public static int parsearEntero(String texto, String campo) throws DatoInvalidoException {
         String limpio = validarTexto(texto, campo);
@@ -60,9 +50,6 @@ public final class Validador {
             throw new DatoInvalidoException("El campo '" + campo + "' debe ser un numero entero.");
         }
     }
-
-
-
 
     public static char calcularDv(int rut) {
         int suma = 0;
@@ -97,9 +84,6 @@ public final class Validador {
         return telefono;
     }
 
-
-
-
     public static String validarFolio(String folio, String prefijo) throws DatoInvalidoException {
         String limpio = validarTexto(folio, "Folio").toUpperCase();
         if (!limpio.matches("(CG|PD|EL)-[0-9]{4}")) {
@@ -130,7 +114,6 @@ public final class Validador {
             throw new DatoInvalidoException("La hora debe tener el formato HH:mm (ejemplo: 09:30).");
         }
     }
-
 
     public static void validarFechaCita(LocalDate fechaCita, LocalDate fechaRegistro) throws DatoInvalidoException {
         if (fechaCita == null) {

@@ -2,7 +2,6 @@ package cl.saludsur.modelo;
 
 import cl.saludsur.excepciones.DatoInvalidoException;
 
-
 public enum Prevision {
     FONASA(1, "Fonasa", 40),
     ISAPRE(2, "Isapre", 25),
@@ -10,7 +9,7 @@ public enum Prevision {
 
     private final int id;
     private final String nombre;
-    private final int descuento; // porcentaje
+    private final int descuento;
 
     Prevision(int id, String nombre, int descuento) {
         this.id = id;

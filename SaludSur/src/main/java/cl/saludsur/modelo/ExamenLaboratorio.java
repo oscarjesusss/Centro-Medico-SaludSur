@@ -5,9 +5,7 @@ import cl.saludsur.excepciones.DatoInvalidoException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-
 public class ExamenLaboratorio extends Atencion implements Preparable {
-
     public static final String PREFIJO = "EL";
 
     private TipoMuestra tipoMuestra;

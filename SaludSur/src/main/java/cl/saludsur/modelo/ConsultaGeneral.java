@@ -5,9 +5,7 @@ import cl.saludsur.excepciones.DatoInvalidoException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-
 public class ConsultaGeneral extends Atencion {
-
     public static final String PREFIJO = "CG";
     private static final int ARANCEL_BASE = 25_000;
     private static final int RECARGO_RECETA = 3_000;

@@ -6,9 +6,7 @@ import cl.saludsur.util.Validador;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-
 public class ProcedimientoDental extends Atencion implements Preparable {
-
     public static final String PREFIJO = "PD";
     private static final int ARANCEL_BASE = 30_000;
     private static final int RECARGO_ANESTESIA = 15_000;

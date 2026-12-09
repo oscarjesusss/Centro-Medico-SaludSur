@@ -1,6 +1,5 @@
 package cl.saludsur.modelo;
 
-
 public enum Especialidad {
     MEDICINA_GENERAL("Medicina general"),
     PEDIATRIA("Pediatría"),

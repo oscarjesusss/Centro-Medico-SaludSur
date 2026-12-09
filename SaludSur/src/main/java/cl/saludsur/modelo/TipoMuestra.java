@@ -1,6 +1,5 @@
 package cl.saludsur.modelo;
 
-
 public enum TipoMuestra {
     SANGRE("Sangre"),
     ORINA("Orina"),

@@ -1,6 +1,5 @@
 package cl.saludsur.excepciones;
 
-
 public class SaludSurException extends Exception {
     public SaludSurException(String mensaje) {
         super(mensaje);
