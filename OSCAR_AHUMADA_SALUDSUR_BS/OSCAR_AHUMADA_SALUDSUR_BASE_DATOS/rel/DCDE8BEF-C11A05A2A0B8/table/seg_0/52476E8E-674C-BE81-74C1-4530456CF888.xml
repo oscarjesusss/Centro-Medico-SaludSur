@@ -1,0 +1,163 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="52476E8E-674C-BE81-74C1-4530456CF888" name="PACIENTE">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>EFA6577F-0D94-9196-D1F2-6F161470B4F7</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="rut" id="82DD0FAA-8F67-BBF5-5463-6EDB49FB1CB8">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>5A37FDD1-2A67-6B98-5D51-592940804C57</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="dv" id="A3EE1C18-4DEE-2138-8890-F2FF4E5D37EC">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>6E611497-95D3-92F4-698A-D93CC8B1DE0E</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<constraintName>PACIENTE_DV_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<listOfValues>
+<valueDef value="0" description=""/>
+<valueDef value="1" description=""/>
+<valueDef value="2" description=""/>
+<valueDef value="3" description=""/>
+<valueDef value="4" description=""/>
+<valueDef value="5" description=""/>
+<valueDef value="6" description=""/>
+<valueDef value="7" description=""/>
+<valueDef value="8" description=""/>
+<valueDef value="9" description=""/>
+<valueDef value="K" description=""/>
+</listOfValues>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="p_nombre" id="DD978581-AC04-29D5-2DE7-F6B11CB4012F">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>5170FE3B-F837-57EF-B268-90DAD048A8ED</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="s_nombre" id="69B3E8D4-17C9-F7F6-1E2F-146B462E8BE8">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>5C73943D-C997-8248-17FA-D3E0C791EA42</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ap_paterno" id="D31BE51E-F110-FA02-D97D-4D90A2AD3362">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>3E1A1B25-7C97-3B54-11EB-AFF2EB806E1C</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="ap_materno" id="BD7B563C-2BE1-F381-8870-116D90F8943E">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>A84BD2F5-117C-128B-4BB5-D00C94570C30</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="telefono" id="A9FFB9C3-B100-0A36-7E72-BA5D94C11CEA">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>8AE5A58D-E510-9A8A-D250-0542186EA256</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>9</dataTypePrecision>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="PREVISION_id_prevision" id="368A9D3E-63FA-A811-2F11-7028E0D6B885">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>F1D4BD4A-6E65-7298-3FA7-D01F4D1FDD36</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="BD6B9317-4011-E35B-49D4-3B7DE89154A8" referredColumn="5BF3FE71-7E5A-A873-ABB8-1E729CDC79EF"/>
+</associations>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="C1D9BBB0-8424-9E46-2ACC-D52E5510C4D2" name="PACIENTE_PK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>2026EDE1-B37F-0977-E41C-E38790466BDA</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="82DD0FAA-8F67-BBF5-5463-6EDB49FB1CB8"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9D2FFD32-A3C5-88E0-8954-0635B724B6B9" name="PACIENTE_telefono_UN">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>0E84C1C1-808F-E016-C80B-95908CD2C311</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="A9FFB9C3-B100-0A36-7E72-BA5D94C11CEA"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C94E3E08-2B2A-D585-0B49-1AC2A3C2D337" name="PACIENTE_PREVISION_FK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>CB67248C-1E62-CAD3-B470-C6B976026570</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="368A9D3E-63FA-A811-2F11-7028E0D6B885"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

@@ -1,0 +1,43 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="PROCEDIMIENTO_DENTAL" directorySegmentName="seg_0" id="D1A0D867-E618-2DA1-9F19-26047E8F9FB7">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="requiere_anestesia" id="83661634-75E8-C7BA-6DEE-8C024CC9CD8B">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="pieza_dental" id="8AD39106-2528-585D-E640-8082FFB760F0">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="folio" id="97D26AE4-7094-39AE-5597-F3515A0686EF">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PROCEDIMIENTO_DENTAL_ATENCION_FK" id="A5A1E377-DC23-3DAD-82CE-568D2D748CB7">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PROCEDIMIENTO_DENTAL_PK" id="CC822DBE-F1B1-E994-5AF4-9329AF75253D">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+</TableProxyOraclev20c>

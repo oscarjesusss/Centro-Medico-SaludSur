@@ -1,0 +1,76 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TableProxyOraclev20c class="oracle.dbtools.crest.model.design.storage.oracle.v20c.TableProxyOraclev20c" name="PACIENTE" directorySegmentName="seg_0" id="52476E8E-674C-BE81-74C1-4530456CF888">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<logging>YES</logging>
+<partitionedRowMovement>DISABLE</partitionedRowMovement>
+<temporaryChanged>false</temporaryChanged>
+<accessDriverType>oracle_loader</accessDriverType>
+<rejectLimit></rejectLimit>
+<columnProxies itemClass="oracle.dbtools.crest.model.design.storage.oracle.v12c.ColumnProxyOraclev12c">
+<ColumnProxy name="PREVISION_id_prevision" id="368A9D3E-63FA-A811-2F11-7028E0D6B885">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="s_nombre" id="69B3E8D4-17C9-F7F6-1E2F-146B462E8BE8">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="rut" id="82DD0FAA-8F67-BBF5-5463-6EDB49FB1CB8">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="dv" id="A3EE1C18-4DEE-2138-8890-F2FF4E5D37EC">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="telefono" id="A9FFB9C3-B100-0A36-7E72-BA5D94C11CEA">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ap_materno" id="BD7B563C-2BE1-F381-8870-116D90F8943E">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="ap_paterno" id="D31BE51E-F110-FA02-D97D-4D90A2AD3362">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+<ColumnProxy name="p_nombre" id="DD978581-AC04-29D5-2DE7-F6B11CB4012F">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ColumnProxy>
+</columnProxies>
+<foreignKeys>
+<ForeignKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.FKProxyOraclev10g" name="PACIENTE_PREVISION_FK" id="C94E3E08-2B2A-D585-0B49-1AC2A3C2D337">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+</ForeignKey>
+</foreignKeys>
+<primaryKeys>
+<PrimaryKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.PKProxyOraclev10g" name="PACIENTE_PK" id="C1D9BBB0-8424-9E46-2ACC-D52E5510C4D2">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</PrimaryKey>
+</primaryKeys>
+<uniqueKeys>
+<UniqueKey class="oracle.dbtools.crest.model.design.storage.oracle.v10g.UniqueOraclev10g" name="PACIENTE_telefono_UN" id="9D2FFD32-A3C5-88E0-8954-0635B724B6B9">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexSort>SORTED</indexSort>
+</UniqueKey>
+</uniqueKeys>
+</TableProxyOraclev20c>

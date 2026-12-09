@@ -1,0 +1,13 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<OSDM_Design class="oracle.dbtools.crest.model.design.Design" name="OSCAR_AHUMADA_SALUDSUR_BASE_DATOS" id="9C8F633E-309B-A27A-B88F-5B6D3CD1C34E" version="3.5">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-05 23:58:52 UTC</createdTime>
+<ownerDesignName>terminado_datamodeler</ownerDesignName>
+<capitalNames>false</capitalNames>
+<designId>9C8F633E-309B-A27A-B88F-5B6D3CD1C34E</designId>
+<usedDesignStorageDescriptors>
+<designDescr class="oracle.dbtools.crest.model.design.Design$DesignStorageDesc" id="9F5796AF-3512-9526-420F-43D30B149235">
+<designStoragePath>C:\saludsur_datamodeler</designStoragePath>
+</designDescr>
+</usedDesignStorageDescriptors>
+</OSDM_Design>

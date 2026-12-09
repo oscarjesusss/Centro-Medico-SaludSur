@@ -1,0 +1,58 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="E368BCC5-985A-2A63-D846-A96ABD6A00DA" name="EXAMEN_LABORATORIO">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-06 00:44:20 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<engineerTo>
+<item key="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<hierarchicalParent>53FEBC64-4BD8-50F0-6486-A8109867E6D5</hierarchicalParent>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<discriminatorValue>E</discriminatorValue>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="tipo_muestra" id="FA122472-46C1-3F98-DA2A-67EB75738783">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-06 01:04:48 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<engineerTo>
+<item key="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" value="true"/>
+</engineerTo>
+<constraintName>EXAMEN_TIPO_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<listOfValues>
+<valueDef value="IMAGEN" description=""/>
+<valueDef value="ORINA" description=""/>
+<valueDef value="SANGRE" description=""/>
+</listOfValues>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="requiere_ayuno" id="8DED52BD-2E15-0D66-FA26-CC0DF508B159">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-06 01:05:59 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<engineerTo>
+<item key="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" value="true"/>
+</engineerTo>
+<constraintName>EXAMEN_AYUNO_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<listOfValues>
+<valueDef value="N" description="no"/>
+<valueDef value="S" description="si"/>
+</listOfValues>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+</Entity>

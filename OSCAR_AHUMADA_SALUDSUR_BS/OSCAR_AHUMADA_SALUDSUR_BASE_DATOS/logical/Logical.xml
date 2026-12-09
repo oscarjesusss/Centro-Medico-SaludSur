@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<LogicalDesign class="oracle.dbtools.crest.model.design.logical.LogicalDesign" name="Logical" id="797032F7-73B5-EB43-7E89-EC98EF9CA794" mainViewID="8D149DF9-7219-7F52-52D5-3E7D94573EF2">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-05 23:58:52 UTC</createdTime>
+<ownerDesignName>terminado_datamodeler</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</LogicalDesign>

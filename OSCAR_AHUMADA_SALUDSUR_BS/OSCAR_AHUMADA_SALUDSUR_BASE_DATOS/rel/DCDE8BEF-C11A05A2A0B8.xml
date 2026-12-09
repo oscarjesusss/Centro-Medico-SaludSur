@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<relationalModel class="oracle.dbtools.crest.model.design.relational.RelationalDesign" name="Relational_1" id="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" mainViewID="D762012F-109E-DBDF-E7CB-9E72B4D32114">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-05 23:58:55 UTC</createdTime>
+<ownerDesignName>terminado_datamodeler</ownerDesignName>
+<shouldBeOpen>true</shouldBeOpen>
+<selectedRDBMSSite>01F6E6D1-21D0-CFBD-ABDD-3988D1813575</selectedRDBMSSite>
+<importDDLFileStamps>
+<importDDLFileStamp class="oracle.dbtools.crest.imports.DDLFileStamp">
+<fileName>saludsur_datamodeler.sql</fileName>
+<pathName>C:\Users\Administrator\Desktop\et_desarrollo</pathName>
+<dbType>17</dbType>
+</importDDLFileStamp>
+</importDDLFileStamps>
+</relationalModel>

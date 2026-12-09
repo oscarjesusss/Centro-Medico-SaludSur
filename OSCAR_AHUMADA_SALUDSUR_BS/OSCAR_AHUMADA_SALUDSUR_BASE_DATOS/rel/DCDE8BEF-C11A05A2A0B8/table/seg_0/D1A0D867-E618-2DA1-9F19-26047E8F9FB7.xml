@@ -1,0 +1,88 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="D1A0D867-E618-2DA1-9F19-26047E8F9FB7" name="PROCEDIMIENTO_DENTAL">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>939639AE-325F-E554-922C-DFDC7FCA7358</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="folio" id="97D26AE4-7094-39AE-5597-F3515A0686EF">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>E23CB956-BCA4-298F-C065-464A9060F8E7</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="59187282-5C49-78A6-FAF7-211409D52362" referredColumn="63CE053B-6D7C-29BA-F2CC-DC97BC1503A1"/>
+</associations>
+</Column>
+<Column name="pieza_dental" id="8AD39106-2528-585D-E640-8082FFB760F0">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>93FFCD3B-031E-1707-37A0-52C6DE9E27CC</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<constraintName>PROCEDIMIENTO_PIEZA_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>11</beginValue>
+<endValue>48</endValue>
+</rangeDef>
+</listOfRanges>
+</Column>
+<Column name="requiere_anestesia" id="83661634-75E8-C7BA-6DEE-8C024CC9CD8B">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>36D9085B-2C90-4977-9E15-93A2D72A42C1</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<constraintName>PROCEDIMIENTO_ANESTESIA_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<listOfValues>
+<valueDef value="N" description="no"/>
+<valueDef value="S" description="si"/>
+</listOfValues>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="CC822DBE-F1B1-E994-5AF4-9329AF75253D" name="PROCEDIMIENTO_DENTAL_PK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>9E8C8807-81C7-832C-CB71-CA61B50AE0AB</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="97D26AE4-7094-39AE-5597-F3515A0686EF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="A5A1E377-DC23-3DAD-82CE-568D2D748CB7" name="PROCEDIMIENTO_DENTAL_ATENCION_FK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>4286385D-3BAA-D2D1-5552-C69B15678100</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="97D26AE4-7094-39AE-5597-F3515A0686EF"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>

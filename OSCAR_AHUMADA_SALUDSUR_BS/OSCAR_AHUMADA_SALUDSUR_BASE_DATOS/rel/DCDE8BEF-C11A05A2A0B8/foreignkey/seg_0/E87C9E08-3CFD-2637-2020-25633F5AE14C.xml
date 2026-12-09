@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="E87C9E08-3CFD-2637-2020-25633F5AE14C" containerWithKeyObject="0D9B2E69-EC07-FF77-4785-DFF0AF874A31" localFKIndex="5DF2CBCB-BBFD-9A39-1D35-A8939112A36C" name="CONSULTA_ATENCION_FK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>AF9FFF88-9BD3-D6C6-9CED-B8E48533EAD5</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<referredTableLongName>ATENCION</referredTableLongName>
+<arc>DDCD052D-BB2B-14FD-A194-4654D2C6362B</arc>
+<deleteRule>NO ACTION</deleteRule>
+<referredTableID>294C3540-D8FD-8C2D-EC19-D0171E5573FB</referredTableID>
+<keyObject>8F3E4F7D-664B-5EF8-E828-EA91EF508002</keyObject>
+<referredKeyID>8F3E4F7D-664B-5EF8-E828-EA91EF508002</referredKeyID>
+<mandatory>true</mandatory>
+<refColNames>folio</refColNames>
+<transferable>true</transferable>
+<rely>false</rely>
+<discriminatorValue>C</discriminatorValue>
+<columnDependencyConstraintGenerateInDDL>true</columnDependencyConstraintGenerateInDDL>
+</FKIndexAssociation>

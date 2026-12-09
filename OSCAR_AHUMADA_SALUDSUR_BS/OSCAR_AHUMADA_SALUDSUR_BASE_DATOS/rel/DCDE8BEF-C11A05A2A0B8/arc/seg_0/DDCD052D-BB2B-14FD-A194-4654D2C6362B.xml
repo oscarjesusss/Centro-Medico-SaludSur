@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<FKArc class="oracle.dbtools.crest.model.design.relational.FKArc" directorySegmentName="seg_0" id="DDCD052D-BB2B-14FD-A194-4654D2C6362B" name="FKArc_2">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<mandatory>false</mandatory>
+<reverseArc>true</reverseArc>
+<table>294C3540-D8FD-8C2D-EC19-D0171E5573FB</table>
+<discriminatorColumn>EA1EA5D4-8E37-3CAD-6131-E591CD0CD8BC</discriminatorColumn>
+<fkeys>
+<fkeyID>59187282-5C49-78A6-FAF7-211409D52362</fkeyID>
+<fkeyID>B3A53F67-A072-1CFC-177A-6403157D3308</fkeyID>
+<fkeyID>E87C9E08-3CFD-2637-2020-25633F5AE14C</fkeyID>
+</fkeys>
+</FKArc>

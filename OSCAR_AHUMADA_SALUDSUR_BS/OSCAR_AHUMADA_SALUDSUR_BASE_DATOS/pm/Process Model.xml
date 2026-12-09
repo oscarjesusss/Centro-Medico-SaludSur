@@ -1,0 +1,7 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<ProcessModel class="oracle.dbtools.crest.model.design.process.ProcessModel" name="Process Model" id="01A4F292-FA87-66CB-EBAB-2EE0E85A2501">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-05 23:58:53 UTC</createdTime>
+<ownerDesignName>terminado_datamodeler</ownerDesignName>
+<shouldBeOpen>false</shouldBeOpen>
+</ProcessModel>

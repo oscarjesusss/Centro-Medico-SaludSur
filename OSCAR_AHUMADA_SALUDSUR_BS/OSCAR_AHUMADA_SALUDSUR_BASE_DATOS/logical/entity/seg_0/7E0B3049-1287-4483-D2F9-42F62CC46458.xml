@@ -1,0 +1,59 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Entity class="oracle.dbtools.crest.model.design.logical.Entity" directorySegmentName="seg_0" id="7E0B3049-1287-4483-D2F9-42F62CC46458" name="CONSULTA">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-06 00:51:12 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<engineerTo>
+<item key="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" value="true"/>
+</engineerTo>
+<adequatelyNormalized>NO</adequatelyNormalized>
+<expectedVolumes>0</expectedVolumes>
+<fwdEngineeringStrategyName>Single Table</fwdEngineeringStrategyName>
+<growthPercent>0</growthPercent>
+<growthType>Year</growthType>
+<hierarchicalParent>53FEBC64-4BD8-50F0-6486-A8109867E6D5</hierarchicalParent>
+<maxVolumes>9999999</maxVolumes>
+<minVolumes>0</minVolumes>
+<normalForm>Third</normalForm>
+<discriminatorValue>C</discriminatorValue>
+<attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
+<Attribute name="especialidad" id="64C70627-5B01-13CB-3EDB-50D7ECAAA7D2">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-06 00:51:21 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<engineerTo>
+<item key="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" value="true"/>
+</engineerTo>
+<constraintName>CONSULTA_ESPECIALIDAD_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<listOfValues>
+<valueDef value="CARDIOLOGIA" description=""/>
+<valueDef value="DERMATOLOGIA" description=""/>
+<valueDef value="MEDICINA_GENERAL" description=""/>
+<valueDef value="PEDIATRIA" description=""/>
+</listOfValues>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="receta" id="493797E5-17A9-B4FA-2EC8-CFCC74A6C90B">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-06 00:51:18 UTC</createdTime>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<engineerTo>
+<item key="DCDE8BEF-5F14-BD82-F99C-C11A05A2A0B8" value="true"/>
+</engineerTo>
+<constraintName>CONSULTA_RECETA_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<listOfValues>
+<valueDef value="N" description="NO"/>
+<valueDef value="S" description="SI"/>
+</listOfValues>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+</Attribute>
+</attributes>
+</Entity>

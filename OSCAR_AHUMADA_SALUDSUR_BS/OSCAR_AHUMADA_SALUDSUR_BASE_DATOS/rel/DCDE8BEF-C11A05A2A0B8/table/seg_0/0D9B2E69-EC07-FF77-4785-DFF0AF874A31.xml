@@ -1,0 +1,88 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="0D9B2E69-EC07-FF77-4785-DFF0AF874A31" name="CONSULTA">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>7E0B3049-1287-4483-D2F9-42F62CC46458</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<allowColumnReorder>false</allowColumnReorder>
+<existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
+<parsed>true</parsed>
+<columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="folio" id="25C66B10-6B8D-1538-6DD0-04CD06B6FE9F">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>E23CB956-BCA4-298F-C065-464A9060F8E7</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>7</dataTypeSize>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="E87C9E08-3CFD-2637-2020-25633F5AE14C" referredColumn="63CE053B-6D7C-29BA-F2CC-DC97BC1503A1"/>
+</associations>
+</Column>
+<Column name="especialidad" id="FFD9E332-42DA-2F4F-312F-989217B9C866">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>64C70627-5B01-13CB-3EDB-50D7ECAAA7D2</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<constraintName>CONSULTA_ESPECIALIDAD_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT024</logicalDatatype>
+<dataTypeSize>25</dataTypeSize>
+<listOfValues>
+<valueDef value="CARDIOLOGIA" description=""/>
+<valueDef value="DERMATOLOGIA" description=""/>
+<valueDef value="MEDICINA_GENERAL" description=""/>
+<valueDef value="PEDIATRIA" description=""/>
+</listOfValues>
+<ownDataTypeParameters>25,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="receta" id="C928E380-8115-5F6D-EEC2-CD1115436EFC">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>493797E5-17A9-B4FA-2EC8-CFCC74A6C90B</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<constraintName>CONSULTA_RECETA_CHK</constraintName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT025</logicalDatatype>
+<dataTypeSize>1</dataTypeSize>
+<listOfValues>
+<valueDef value="N" description="NO"/>
+<valueDef value="S" description="SI"/>
+</listOfValues>
+<ownDataTypeParameters>1,,</ownDataTypeParameters>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+</columns>
+<indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
+<ind_PK_UK id="BA6E7308-140D-6609-A170-51E3C94BC97A" name="CONSULTA_PK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>9E8C8807-81C7-832C-CB71-CA61B50AE0AB</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<pk>true</pk>
+<indexState>Primary Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="25C66B10-6B8D-1538-6DD0-04CD06B6FE9F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="5DF2CBCB-BBFD-9A39-1D35-A8939112A36C" name="CONSULTA_ATENCION_FK">
+<createdBy>Administrator</createdBy>
+<createdTime>2026-12-08 23:35:13 UTC</createdTime>
+<generatorID>AF9FFF88-9BD3-D6C6-9CED-B8E48533EAD5</generatorID>
+<ownerDesignName>OSCAR_AHUMADA_SALUDSUR_BASE_DATOS</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="25C66B10-6B8D-1538-6DD0-04CD06B6FE9F"/>
+</indexColumnUsage>
+</ind_PK_UK>
+</indexes>
+</Table>
