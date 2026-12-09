@@ -5,7 +5,6 @@ import cl.saludsur.dao.PacienteDAO;
 import cl.saludsur.excepciones.AccesoDatosException;
 import cl.saludsur.excepciones.DatoInvalidoException;
 import cl.saludsur.excepciones.ReglaNegocioException;
-import cl.saludsur.excepciones.SaludSurException;
 import cl.saludsur.modelo.Atencion;
 import cl.saludsur.modelo.Paciente;
 
@@ -49,7 +48,7 @@ public class SaludSurRepository {
         return String.format("%s-%04d", prefijo, mayor + 1);
     }
 
-    public void registrarPaciente(Paciente paciente) throws SaludSurException {
+    public void registrarPaciente(Paciente paciente) throws ReglaNegocioException, AccesoDatosException {
         if (pacienteDAO.buscarPorRut(paciente.getRut()) != null) {
             throw new ReglaNegocioException("Ya existe un paciente registrado con el RUT "
                     + paciente.getRutFormateado() + ".");
@@ -57,7 +56,7 @@ public class SaludSurRepository {
         pacienteDAO.insertar(paciente);
     }
 
-    public void registrarAtencion(Atencion atencion) throws SaludSurException {
+    public void registrarAtencion(Atencion atencion) throws ReglaNegocioException, AccesoDatosException {
         if (atencionDAO.existeFolio(atencion.getFolio())) {
             throw new ReglaNegocioException("El folio " + atencion.getFolio() + " ya esta registrado.");
         }
@@ -78,14 +77,14 @@ public class SaludSurRepository {
         atencionDAO.insertar(atencion);
     }
 
-    public void actualizarAtencion(Atencion atencion) throws SaludSurException {
+    public void actualizarAtencion(Atencion atencion) throws DatoInvalidoException, AccesoDatosException {
         if (!atencionDAO.existeFolio(atencion.getFolio())) {
             throw new DatoInvalidoException("La atencion " + atencion.getFolio() + " ya no existe.");
         }
         atencionDAO.actualizar(atencion);
     }
 
-    public void eliminarAtencion(String folio) throws SaludSurException {
+    public void eliminarAtencion(String folio) throws AccesoDatosException {
         atencionDAO.eliminar(folio);
     }
 
