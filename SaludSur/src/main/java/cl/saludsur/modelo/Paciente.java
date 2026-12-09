@@ -1,7 +1,6 @@
 package cl.saludsur.modelo;
 
 import cl.saludsur.excepciones.DatoInvalidoException;
-import cl.saludsur.util.Validador;
 
 public class Paciente {
     private final int rut;

@@ -1,7 +1,6 @@
 package cl.saludsur.modelo;
 
 import cl.saludsur.excepciones.DatoInvalidoException;
-import cl.saludsur.util.Validador;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
