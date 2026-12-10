@@ -28,6 +28,7 @@
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <TextField fx:id="txtBuscar" styleClass="campo-busqueda" HBox.hgrow="ALWAYS"
                            promptText="Buscar por folio, nombre o RUT del paciente..."/>
+                <Button fx:id="btnNueva" styleClass="boton-primario" text="+ Nueva atención" onAction="#onNueva"/>
                 <Button fx:id="btnAvanzar" styleClass="boton-secundario" text="Avanzar estado"
                         onAction="#onAvanzarEstado"/>
                 <Button fx:id="btnEliminar" styleClass="boton-peligro" text="Eliminar" onAction="#onEliminar"/>

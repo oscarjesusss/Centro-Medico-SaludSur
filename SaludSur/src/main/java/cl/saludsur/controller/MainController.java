@@ -13,13 +13,19 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -136,6 +142,11 @@ public class MainController {
     }
 
     @FXML
+    private void onNueva() {
+        abrirFormulario();
+    }
+
+    @FXML
     private void onAvanzarEstado() {
         Atencion seleccionada = tblAtenciones.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
@@ -181,4 +192,28 @@ public class MainController {
         lblMensaje.setText(mensaje);
     }
 
+    private void abrirFormulario() {
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/cl/saludsur/view/formulario-view.fxml"));
+            cargador.setControllerFactory(tipo -> new FormularioController(repositorio));
+            Parent raiz = cargador.load();
+            FormularioController controlador = cargador.getController();
+
+            Stage ventana = new Stage();
+            ventana.initOwner(tblAtenciones.getScene().getWindow());
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setTitle("Nueva atención");
+            ventana.setScene(new Scene(raiz, 720, 800));
+            ventana.setMinHeight(560);
+            ventana.setMinWidth(680);
+            ventana.showAndWait();
+
+            recargar();
+            if (controlador.isGuardado()) {
+                lblMensaje.setText("Atención registrada correctamente.");
+            }
+        } catch (IOException e) {
+            Dialogos.error("No se pudo abrir el formulario: " + e.getMessage());
+        }
+    }
 }

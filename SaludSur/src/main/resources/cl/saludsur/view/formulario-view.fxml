@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane styleClass="raiz" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.saludsur.controller.FormularioController">
+    <stylesheets>
+        <URL value="@../css/saludsur.css"/>
+    </stylesheets>
+
+    <top>
+        <VBox styleClass="encabezado">
+            <padding>
+                <Insets top="16" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label fx:id="lblTitulo" styleClass="titulo" text="Nueva atención"/>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="panel-desplazable">
+            <VBox spacing="16">
+                <padding>
+                    <Insets top="16" right="24" bottom="16" left="24"/>
+                </padding>
+
+                <VBox spacing="10" styleClass="seccion">
+                    <Label styleClass="titulo-seccion" text="Datos de la atención"/>
+                    <GridPane hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="90"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                            <ColumnConstraints minWidth="60"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione el tipo"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Folio" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtFolio" promptText="CG-0001" GridPane.rowIndex="0"
+                                   GridPane.columnIndex="3"/>
+                        <Label text="Fecha" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtFecha" promptText="dd-MM-yyyy" GridPane.rowIndex="1"
+                                   GridPane.columnIndex="1"/>
+                        <Label text="Hora" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtHora" promptText="HH:mm (08:00 a 20:00)" GridPane.rowIndex="1"
+                                   GridPane.columnIndex="3"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox spacing="10" styleClass="seccion">
+                    <Label styleClass="titulo-seccion" text="Paciente"/>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <ComboBox fx:id="cmbPaciente" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                  promptText="Seleccione un paciente registrado"/>
+                        <CheckBox fx:id="chkNuevoPaciente" text="Paciente nuevo"/>
+                    </HBox>
+                    <GridPane fx:id="panelNuevoPaciente" hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="125"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                            <ColumnConstraints minWidth="130"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRut" promptText="12345678-5" GridPane.rowIndex="0"
+                                   GridPane.columnIndex="1"/>
+                        <Label text="Teléfono" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="0"
+                                   GridPane.columnIndex="3"/>
+                        <Label text="Primer nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPrimerNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Segundo nombre" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtSegundoNombre" promptText="Opcional" GridPane.rowIndex="1"
+                                   GridPane.columnIndex="3"/>
+                        <Label text="Apellido paterno" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtApellidoPaterno" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Apellido materno" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                        <TextField fx:id="txtApellidoMaterno" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                        <Label text="Previsión" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbPrevision" maxWidth="Infinity" promptText="Seleccione"
+                                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <VBox spacing="10" styleClass="seccion">
+                    <Label styleClass="titulo-seccion" text="Datos propios del tipo"/>
+
+                    <GridPane fx:id="panelConsulta" hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Consulta: especialidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbEspecialidad" maxWidth="Infinity" promptText="Seleccione"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <CheckBox fx:id="chkReceta" text="Incluye receta retenida" GridPane.rowIndex="1"
+                                  GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <GridPane fx:id="panelDental" hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Dental: pieza (11 a 48)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPieza" promptText="Número FDI, por ejemplo 36"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <CheckBox fx:id="chkAnestesia" text="Requiere anestesia" GridPane.rowIndex="1"
+                                  GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <GridPane fx:id="panelExamen" hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Examen: tipo de muestra" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cmbMuestra" maxWidth="Infinity" promptText="Seleccione"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <CheckBox fx:id="chkAyuno" text="Requiere ayuno" GridPane.rowIndex="1"
+                                  GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" styleClass="barra-estado">
+            <padding>
+                <Insets top="10" right="24" bottom="14" left="24"/>
+            </padding>
+            <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true"/>
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button styleClass="boton-secundario" text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+                <Button styleClass="boton-primario" text="Guardar" onAction="#onGuardar" defaultButton="true"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
