@@ -1,12 +1,4 @@
--- =====================================================================
--- SaludSur - Script de base de datos (MySQL 8.0.16+ o MariaDB 10.4+ / XAMPP)
--- Basado en el modelo hecho en Oracle SQL Developer Data Modeler (DDL terminado_sisi.ddl).
--- Mismas tablas, columnas y restricciones; los tipos se adaptan a MySQL:
---   NUMBER(n) -> INT / TINYINT | VARCHAR2 -> VARCHAR | cita_hora VARCHAR2(10) -> TIME
---   s_nombre (segundo nombre) es opcional (NULL), igual que en el MER.
---   discriminador CHAR(1) (valores C, E, P). Los triggers del arco de Oracle se reescriben para MySQL.
--- Orden: DROP (hijas primero) -> CREATE (padres primero) -> INSERT -> COMMIT
--- =====================================================================
+
 DROP DATABASE IF EXISTS saludsur;
 CREATE DATABASE saludsur CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE saludsur;
@@ -18,9 +10,7 @@ DROP TABLE IF EXISTS ATENCION;
 DROP TABLE IF EXISTS PACIENTE;
 DROP TABLE IF EXISTS PREVISION;
 
--- ---------------------------------------------------------------------
--- Tablas padre
--- ---------------------------------------------------------------------
+
 CREATE TABLE PREVISION (
     id_prevision     TINYINT     NOT NULL,
     nombre_prevision VARCHAR(25) NOT NULL,
@@ -47,8 +37,7 @@ CREATE TABLE PACIENTE (
     CONSTRAINT PACIENTE_TELEFONO_CHK CHECK (telefono BETWEEN 100000000 AND 999999999)
 ) ENGINE = InnoDB;
 
--- Supertipo: datos comunes de toda atencion.
--- discriminador: C = consulta, P = procedimiento dental, E = examen de laboratorio
+
 CREATE TABLE ATENCION (
     folio         CHAR(7)     NOT NULL,
     discriminador CHAR(1)     NOT NULL,
@@ -69,9 +58,7 @@ CREATE TABLE ATENCION (
     INDEX ATENCION_PACIENTE_IDX (PACIENTE_rut)
 ) ENGINE = InnoDB;
 
--- ---------------------------------------------------------------------
--- Subtipos: heredan el folio y solo contienen los datos propios del tipo
--- ---------------------------------------------------------------------
+
 CREATE TABLE CONSULTA (
     folio        CHAR(7)     NOT NULL,
     especialidad VARCHAR(25) NOT NULL,
@@ -102,10 +89,7 @@ CREATE TABLE EXAMEN_LABORATORIO (
     CONSTRAINT EXAMEN_AYUNO_CHK CHECK (requiere_ayuno IN ('N', 'S'))
 ) ENGINE = InnoDB;
 
--- ---------------------------------------------------------------------
--- Arco excluyente (equivalente MySQL de los triggers ARC_* que genera Data Modeler):
--- cada subtipo solo puede enlazarse con una atencion cuyo discriminador corresponda.
--- ---------------------------------------------------------------------
+
 DELIMITER $$
 
 CREATE TRIGGER ARC_CONSULTA_BI BEFORE INSERT ON CONSULTA FOR EACH ROW
@@ -152,10 +136,7 @@ END$$
 
 DELIMITER ;
 
--- ---------------------------------------------------------------------
--- Datos ficticios (los RUT tienen digito verificador valido).
--- Orden de INSERT: primero las tablas padre, luego las hijas.
--- ---------------------------------------------------------------------
+
 INSERT INTO PREVISION (id_prevision, nombre_prevision, descuento) VALUES
     (1, 'FONASA',     40),
     (2, 'ISAPRE',     25),
