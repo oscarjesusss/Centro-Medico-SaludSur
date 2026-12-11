@@ -1,14 +1,3 @@
--- Generado por Oracle SQL Developer Data Modeler 24.3.1.351.0831
---   en:        2026-12-08 21:47:34 CLST
---   sitio:      Oracle Database 21c
---   tipo:      Oracle Database 21c
-
-
-
--- predefined type, no DDL - MDSYS.SDO_GEOMETRY
-
--- predefined type, no DDL - XMLTYPE
-
 CREATE TABLE ATENCION 
     ( 
      folio         CHAR (7)  NOT NULL , 
