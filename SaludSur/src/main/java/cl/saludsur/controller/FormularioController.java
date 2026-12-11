@@ -14,6 +14,7 @@ import cl.saludsur.modelo.TipoMuestra;
 import cl.saludsur.modelo.Validador;
 import cl.saludsur.repository.SaludSurRepository;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -58,12 +59,16 @@ public class FormularioController {
     @FXML private CheckBox chkAyuno;
 
     @FXML private Label lblError;
+    @FXML private Button btnGuardar;
+    @FXML private Button btnCancelar;
 
     private final SaludSurRepository repositorio;
+    private final Atencion atencionEnEdicion;
     private boolean guardado;
 
-    public FormularioController(SaludSurRepository repositorio) {
+    public FormularioController(SaludSurRepository repositorio, Atencion atencionEnEdicion) {
         this.repositorio = repositorio;
+        this.atencionEnEdicion = atencionEnEdicion;
     }
 
     public boolean isGuardado() {
@@ -84,8 +89,12 @@ public class FormularioController {
         cargarPacientes();
         habilitarDatosDelTipo(null);
 
-        chkNuevoPaciente.selectedProperty().addListener((observable, anterior, nuevo) ->
-                cmbPaciente.setDisable(nuevo));
+        if (atencionEnEdicion == null) {
+            chkNuevoPaciente.selectedProperty().addListener((observable, anterior, nuevo) ->
+                    cmbPaciente.setDisable(nuevo));
+        } else {
+            cargarAtencionEnEdicion();
+        }
     }
 
     private void cargarPacientes() {
@@ -96,11 +105,38 @@ public class FormularioController {
         }
     }
 
+    private void cargarAtencionEnEdicion() {
+        Atencion a = atencionEnEdicion;
+        lblTitulo.setText("Editar atención " + a.getFolio());
+
+        cmbTipo.setValue(a.getTipo());
+        cmbTipo.setDisable(true);
+        txtFolio.setText(a.getFolio());
+        txtFolio.setDisable(true);
+        txtFecha.setText(a.getFechaCita().format(Validador.FORMATO_FECHA));
+        txtHora.setText(a.getHoraCita().format(Validador.FORMATO_HORA));
+
+        cmbPaciente.setValue(a.getPaciente());
+        cmbPaciente.setDisable(true);
+        chkNuevoPaciente.setDisable(true);
+
+        if (a instanceof ConsultaGeneral c) {
+            cmbEspecialidad.setValue(c.getEspecialidad());
+            chkReceta.setSelected(c.isRecetaRetenida());
+        } else if (a instanceof ProcedimientoDental d) {
+            txtPieza.setText(String.valueOf(d.getPiezaDental()));
+            chkAnestesia.setSelected(d.isRequiereAnestesia());
+        } else if (a instanceof ExamenLaboratorio e) {
+            cmbMuestra.setValue(e.getTipoMuestra());
+            chkAyuno.setSelected(e.isRequiereAyuno());
+        }
+    }
+
     private void alSeleccionarTipo() {
         String tipo = cmbTipo.getValue();
         habilitarDatosDelTipo(tipo);
 
-        if (tipo != null) {
+        if (atencionEnEdicion == null && tipo != null) {
             try {
                 txtFolio.setText(repositorio.sugerirFolio(prefijoDe(tipo)));
             } catch (AccesoDatosException e) {
@@ -127,7 +163,11 @@ public class FormularioController {
     private void onGuardar() {
         lblError.setText("");
         try {
-            registrarNuevaAtencion();
+            if (atencionEnEdicion == null) {
+                registrarNuevaAtencion();
+            } else {
+                guardarCambios();
+            }
             guardado = true;
             cerrar();
         } catch (DatoInvalidoException | ReglaNegocioException e) {
@@ -143,7 +183,7 @@ public class FormularioController {
     }
 
     private void cerrar() {
-        ((Stage) lblError.getScene().getWindow()).close();
+        ((Stage) btnCancelar.getScene().getWindow()).close();
     }
 
     private void registrarNuevaAtencion() throws DatoInvalidoException, ReglaNegocioException, AccesoDatosException {
@@ -205,4 +245,35 @@ public class FormularioController {
         };
     }
 
+    private void guardarCambios() throws DatoInvalidoException, AccesoDatosException {
+        LocalDate fecha = Validador.parsearFecha(txtFecha.getText());
+        if (!fecha.equals(atencionEnEdicion.getFechaCita())) {
+            Validador.validarFechaCita(fecha, LocalDate.now());
+        }
+        LocalTime hora = Validador.parsearHora(txtHora.getText());
+        Validador.validarHora(hora);
+
+        if (atencionEnEdicion instanceof ConsultaGeneral c) {
+            if (cmbEspecialidad.getValue() == null) {
+                throw new DatoInvalidoException("Debe seleccionar una especialidad.");
+            }
+            c.setEspecialidad(cmbEspecialidad.getValue());
+            c.setRecetaRetenida(chkReceta.isSelected());
+        } else if (atencionEnEdicion instanceof ProcedimientoDental d) {
+            int pieza = Validador.validarRango(Validador.parsearEntero(txtPieza.getText(), "Pieza dental"),
+                    11, 48, "Pieza dental");
+            d.setPiezaDental(pieza);
+            d.setRequiereAnestesia(chkAnestesia.isSelected());
+        } else if (atencionEnEdicion instanceof ExamenLaboratorio e) {
+            if (cmbMuestra.getValue() == null) {
+                throw new DatoInvalidoException("Debe seleccionar un tipo de muestra.");
+            }
+            e.setTipoMuestra(cmbMuestra.getValue());
+            e.setRequiereAyuno(chkAyuno.isSelected());
+        }
+
+        atencionEnEdicion.setFechaCita(fecha);
+        atencionEnEdicion.setHoraCita(hora);
+        repositorio.actualizarAtencion(atencionEnEdicion);
+    }
 }

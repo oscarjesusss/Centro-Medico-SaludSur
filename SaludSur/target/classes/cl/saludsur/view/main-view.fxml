@@ -9,6 +9,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.VBox?>
 
@@ -29,6 +30,7 @@
                 <TextField fx:id="txtBuscar" styleClass="campo-busqueda" HBox.hgrow="ALWAYS"
                            promptText="Buscar por folio, nombre o RUT del paciente..."/>
                 <Button fx:id="btnNueva" styleClass="boton-primario" text="+ Nueva atención" onAction="#onNueva"/>
+                <Button fx:id="btnEditar" styleClass="boton-secundario" text="Editar" onAction="#onEditar"/>
                 <Button fx:id="btnAvanzar" styleClass="boton-secundario" text="Avanzar estado"
                         onAction="#onAvanzarEstado"/>
                 <Button fx:id="btnEliminar" styleClass="boton-peligro" text="Eliminar" onAction="#onEliminar"/>
@@ -62,11 +64,13 @@
     </center>
 
     <bottom>
-        <HBox styleClass="barra-estado">
+        <HBox styleClass="barra-estado" spacing="20" alignment="CENTER_LEFT">
             <padding>
                 <Insets top="8" right="24" bottom="10" left="24"/>
             </padding>
             <Label fx:id="lblMensaje" styleClass="mensaje-estado"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblIndicaciones" styleClass="mensaje-estado"/>
         </HBox>
     </bottom>
 </BorderPane>

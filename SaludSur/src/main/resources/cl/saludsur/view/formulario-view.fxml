@@ -146,8 +146,8 @@
             </padding>
             <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true"/>
             <HBox spacing="10" alignment="CENTER_RIGHT">
-                <Button styleClass="boton-secundario" text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
-                <Button styleClass="boton-primario" text="Guardar" onAction="#onGuardar" defaultButton="true"/>
+                <Button fx:id="btnCancelar" styleClass="boton-secundario" text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+                <Button fx:id="btnGuardar" styleClass="boton-primario" text="Guardar" onAction="#onGuardar" defaultButton="true"/>
             </HBox>
         </VBox>
     </bottom>

@@ -8,6 +8,7 @@ import cl.saludsur.excepciones.ReglaNegocioException;
 import cl.saludsur.modelo.Atencion;
 import cl.saludsur.modelo.Paciente;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -20,6 +21,7 @@ public class SaludSurRepository {
 
     private final AtencionDAO atencionDAO;
     private final PacienteDAO pacienteDAO;
+    private final List<Atencion> atenciones = new ArrayList<>();
 
     public SaludSurRepository(AtencionDAO atencionDAO, PacienteDAO pacienteDAO) {
         this.atencionDAO = atencionDAO;
@@ -27,7 +29,9 @@ public class SaludSurRepository {
     }
 
     public List<Atencion> obtenerAtenciones() throws AccesoDatosException {
-        return atencionDAO.obtenerTodas();
+        atenciones.clear();
+        atenciones.addAll(atencionDAO.obtenerTodas());
+        return new ArrayList<>(atenciones);
     }
 
     public List<Paciente> obtenerPacientes() throws AccesoDatosException {
@@ -40,7 +44,7 @@ public class SaludSurRepository {
 
     public String sugerirFolio(String prefijo) throws AccesoDatosException {
         int mayor = 0;
-        for (Atencion a : atencionDAO.obtenerTodas()) {
+        for (Atencion a : obtenerAtenciones()) {
             if (a.getFolio().startsWith(prefijo + "-")) {
                 mayor = Math.max(mayor, Integer.parseInt(a.getFolio().substring(3)));
             }
@@ -75,6 +79,7 @@ public class SaludSurRepository {
         }
 
         atencionDAO.insertar(atencion);
+        atenciones.add(atencion);
     }
 
     public void actualizarAtencion(Atencion atencion) throws DatoInvalidoException, AccesoDatosException {
@@ -86,9 +91,10 @@ public class SaludSurRepository {
 
     public void eliminarAtencion(String folio) throws AccesoDatosException {
         atencionDAO.eliminar(folio);
+        atenciones.removeIf(a -> a.getFolio().equals(folio));
     }
 
     public int cantidadAtenciones() throws AccesoDatosException {
-        return atencionDAO.obtenerTodas().size();
+        return obtenerAtenciones().size();
     }
 }

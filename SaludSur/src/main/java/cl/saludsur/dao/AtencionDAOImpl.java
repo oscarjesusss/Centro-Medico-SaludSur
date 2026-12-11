@@ -18,6 +18,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Time;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -243,8 +245,8 @@ public class AtencionDAOImpl implements AtencionDAO {
         try {
             String folio = rs.getString("folio");
             char tipo = rs.getString("discriminador").charAt(0);
-            var fecha = rs.getDate("fecha_cita").toLocalDate();
-            var hora = rs.getTime("cita_hora").toLocalTime();
+            LocalDate fecha = rs.getDate("fecha_cita").toLocalDate();
+            LocalTime hora = rs.getTime("cita_hora").toLocalTime();
             Estado estado = Estado.desdeTexto(rs.getString("estado"));
             Paciente paciente = PacienteDAOImpl.construirPaciente(rs);
 

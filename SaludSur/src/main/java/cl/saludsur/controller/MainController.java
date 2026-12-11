@@ -4,8 +4,10 @@ import cl.saludsur.excepciones.AccesoDatosException;
 import cl.saludsur.excepciones.DatoInvalidoException;
 import cl.saludsur.excepciones.ReglaNegocioException;
 import cl.saludsur.modelo.Atencion;
+import cl.saludsur.modelo.Preparable;
 import cl.saludsur.modelo.Validador;
 import cl.saludsur.repository.SaludSurRepository;
+import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
@@ -42,9 +44,11 @@ public class MainController {
     @FXML private TableColumn<Atencion, LocalTime> colHora;
     @FXML private TableColumn<Atencion, String> colEstado;
     @FXML private TableColumn<Atencion, Integer> colArancel;
+    @FXML private Button btnEditar;
     @FXML private Button btnAvanzar;
     @FXML private Button btnEliminar;
     @FXML private Label lblMensaje;
+    @FXML private Label lblIndicaciones;
 
     private final SaludSurRepository repositorio;
     private final ObservableList<Atencion> atenciones = FXCollections.observableArrayList();
@@ -121,9 +125,22 @@ public class MainController {
     }
 
     private void configurarBotones() {
-        var sinSeleccion = tblAtenciones.getSelectionModel().selectedItemProperty().isNull();
+        BooleanBinding sinSeleccion = tblAtenciones.getSelectionModel().selectedItemProperty().isNull();
+        btnEditar.disableProperty().bind(sinSeleccion);
         btnAvanzar.disableProperty().bind(sinSeleccion);
         btnEliminar.disableProperty().bind(sinSeleccion);
+        tblAtenciones.getSelectionModel().selectedItemProperty().addListener((observable, anterior, actual) ->
+                mostrarIndicaciones(actual));
+    }
+
+    private void mostrarIndicaciones(Atencion atencion) {
+        if (atencion instanceof Preparable preparable) {
+            lblIndicaciones.setText("Indicaciones previas: " + preparable.indicacionesPrevias());
+        } else if (atencion != null) {
+            lblIndicaciones.setText("Esta atención no requiere preparación previa.");
+        } else {
+            lblIndicaciones.setText("");
+        }
     }
 
     private void recargar() {
@@ -143,7 +160,15 @@ public class MainController {
 
     @FXML
     private void onNueva() {
-        abrirFormulario();
+        abrirFormulario(null);
+    }
+
+    @FXML
+    private void onEditar() {
+        Atencion seleccionada = tblAtenciones.getSelectionModel().getSelectedItem();
+        if (seleccionada != null) {
+            abrirFormulario(seleccionada);
+        }
     }
 
     @FXML
@@ -192,17 +217,17 @@ public class MainController {
         lblMensaje.setText(mensaje);
     }
 
-    private void abrirFormulario() {
+    private void abrirFormulario(Atencion atencion) {
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource("/cl/saludsur/view/formulario-view.fxml"));
-            cargador.setControllerFactory(tipo -> new FormularioController(repositorio));
+            cargador.setControllerFactory(tipo -> new FormularioController(repositorio, atencion));
             Parent raiz = cargador.load();
             FormularioController controlador = cargador.getController();
 
             Stage ventana = new Stage();
             ventana.initOwner(tblAtenciones.getScene().getWindow());
             ventana.initModality(Modality.APPLICATION_MODAL);
-            ventana.setTitle("Nueva atención");
+            ventana.setTitle(atencion == null ? "Nueva atención" : "Editar atención " + atencion.getFolio());
             ventana.setScene(new Scene(raiz, 720, 800));
             ventana.setMinHeight(560);
             ventana.setMinWidth(680);
@@ -210,7 +235,8 @@ public class MainController {
 
             recargar();
             if (controlador.isGuardado()) {
-                lblMensaje.setText("Atención registrada correctamente.");
+                lblMensaje.setText(atencion == null ? "Atención registrada correctamente."
+                        : "Atención actualizada correctamente.");
             }
         } catch (IOException e) {
             Dialogos.error("No se pudo abrir el formulario: " + e.getMessage());
