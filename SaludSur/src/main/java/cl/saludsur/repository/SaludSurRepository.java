@@ -61,6 +61,20 @@ public class SaludSurRepository {
     }
 
     public void registrarAtencion(Atencion atencion) throws ReglaNegocioException, AccesoDatosException {
+        registrarAtencion(atencion, false);
+    }
+
+    public void registrarAtencion(Atencion atencion, boolean pacienteNuevo)
+            throws ReglaNegocioException, AccesoDatosException {
+        validarReglas(atencion);
+        if (pacienteNuevo) {
+            registrarPaciente(atencion.getPaciente());
+        }
+        atencionDAO.insertar(atencion);
+        atenciones.add(atencion);
+    }
+
+    private void validarReglas(Atencion atencion) throws ReglaNegocioException, AccesoDatosException {
         if (atencionDAO.existeFolio(atencion.getFolio())) {
             throw new ReglaNegocioException("El folio " + atencion.getFolio() + " ya esta registrado.");
         }
@@ -77,9 +91,6 @@ public class SaludSurRepository {
             throw new ReglaNegocioException("Se alcanzo la capacidad maxima de " + capacidad + " "
                     + NOMBRE_PLURAL.get(tipo) + " sin finalizar.");
         }
-
-        atencionDAO.insertar(atencion);
-        atenciones.add(atencion);
     }
 
     public void actualizarAtencion(Atencion atencion) throws DatoInvalidoException, AccesoDatosException {
@@ -87,6 +98,7 @@ public class SaludSurRepository {
             throw new DatoInvalidoException("La atencion " + atencion.getFolio() + " ya no existe.");
         }
         atencionDAO.actualizar(atencion);
+        atenciones.replaceAll(a -> a.getFolio().equals(atencion.getFolio()) ? atencion : a);
     }
 
     public void eliminarAtencion(String folio) throws AccesoDatosException {

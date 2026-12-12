@@ -199,7 +199,13 @@ public class FormularioController {
 
         Paciente paciente = obtenerPaciente();
         Atencion nueva = construirAtencion(tipo, folio, fecha, hora, paciente);
-        repositorio.registrarAtencion(nueva);
+        boolean pacienteNuevo = chkNuevoPaciente.isSelected();
+        repositorio.registrarAtencion(nueva, pacienteNuevo);
+        if (pacienteNuevo) {
+            cmbPaciente.getItems().add(paciente);
+            cmbPaciente.setValue(paciente);
+            chkNuevoPaciente.setSelected(false);
+        }
     }
 
     private Paciente obtenerPaciente() throws DatoInvalidoException, ReglaNegocioException, AccesoDatosException {
@@ -211,12 +217,7 @@ public class FormularioController {
             return elegido;
         }
 
-        Paciente nuevo = leerNuevoPaciente();
-        repositorio.registrarPaciente(nuevo);
-        cmbPaciente.getItems().add(nuevo);
-        cmbPaciente.setValue(nuevo);
-        chkNuevoPaciente.setSelected(false);
-        return nuevo;
+        return leerNuevoPaciente();
     }
 
     private Paciente leerNuevoPaciente() throws DatoInvalidoException {
